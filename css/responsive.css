@@ -1,0 +1,183 @@
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        gap: 20px;
+    }
+    
+    .widget-stats,
+    .widget-wallet,
+    .widget-quick-scan,
+    .widget-log {
+        grid-column: span 12;
+    }
+    
+    .stats-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+    
+    .sidebar.mobile-open {
+        transform: translateX(0);
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    .menu-toggle,
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+    
+    .top-bar {
+        margin-bottom: 20px;
+    }
+    
+    .top-bar h1 {
+        font-size: 1.3rem;
+    }
+    
+    .stats-row {
+        flex-direction: column;
+    }
+    
+    .balance-value {
+        font-size: 2.5rem;
+    }
+    
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .analytics-stat {
+        padding: 16px;
+    }
+    
+    .analytics-value {
+        font-size: 1.3rem;
+    }
+    
+    .bar-chart {
+        height: 200px;
+        gap: 12px;
+    }
+    
+    .challenges-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .material-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .material-btn {
+        min-width: calc(50% - 6px);
+    }
+    
+    .glass-card {
+        padding: 16px;
+    }
+    
+    .scanner-viewport-full {
+        height: 280px;
+    }
+    
+    .map-layout {
+        flex-direction: column;
+    }
+    
+    .map-box iframe {
+        height: 250px;
+    }
+    
+    .notification-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    .notification {
+        max-width: calc(100% - 20px);
+        font-size: 0.85rem;
+    }
+    
+    /* Modales responsivos */
+    .auth-tabs {
+        padding: 16px 20px 0;
+    }
+    
+    .auth-form {
+        padding: 20px;
+    }
+    
+    .modal-header {
+        padding: 20px;
+    }
+    
+    .modal-content {
+        padding: 20px;
+    }
+    
+    .modal-footer {
+        padding: 16px 20px 24px;
+    }
+    
+    .accept-buttons {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 12px;
+    }
+    
+    .glass-card {
+        padding: 14px;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .analytics-value {
+        font-size: 1.2rem;
+    }
+    
+    .bar-chart {
+        height: 150px;
+        gap: 8px;
+    }
+    
+    .scanner-viewport-full {
+        height: 220px;
+    }
+    
+    .material-btn {
+        font-size: 0.75rem;
+        padding: 8px;
+    }
+    
+    .material-btn span:first-child {
+        font-size: 1.2rem;
+    }
+    
+    .btn-primary {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+    
+    .card-header h3, .card-header h2 {
+        font-size: 0.85rem;
+    }
+}

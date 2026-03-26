@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>EcoSinergia - Ecosistema Sustentable</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Modales de autenticación (se cargan dinámicamente) -->
+    <div id="authModals"></div>
+
+    <!-- Contenido principal de la app -->
+    <div id="appContent" class="app-container" style="display: none;">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="material-icons-round">forest</span>
+                    </div>
+                    <span class="logo-text" data-i18n="app_name">EcoSinergia</span>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="material-icons-round">menu</span>
+                </button>
+            </div>
+            
+            <div class="user-profile-sidebar">
+                <div class="avatar-large" id="userAvatar">S</div>
+                <div class="user-info-sidebar">
+                    <span class="user-name" id="sidebarUserName">Usuario</span>
+                    <span class="user-role" data-i18n="node_role">Nodo Terminal</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" id="link-dash" class="nav-link active" data-view="dash">
+                    <span class="material-icons-round">dashboard</span>
+                    <span class="nav-text" data-i18n="nav_dashboard">Dashboard</span>
+                </a>
+                <a href="#" id="link-scan" class="nav-link" data-view="scan">
+                    <span class="material-icons-round">qr_code_scanner</span>
+                    <span class="nav-text" data-i18n="nav_scanner">Escáner IA</span>
+                </a>
+                <a href="#" id="link-map" class="nav-link" data-view="map-real">
+                    <span class="material-icons-round">map</span>
+                    <span class="nav-text" data-i18n="nav_centers">Centros Cercanos</span>
+                </a>
+                <a href="#" id="link-ana" class="nav-link" data-view="ana">
+                    <span class="material-icons-round">analytics</span>
+                    <span class="nav-text" data-i18n="nav_analytics">Analíticas</span>
+                </a>
+                <a href="#" id="link-challenges" class="nav-link" data-view="challenges">
+                    <span class="material-icons-round">emoji_events</span>
+                    <span class="nav-text" data-i18n="nav_challenges">Desafíos</span>
+                </a>
+                <a href="#" id="link-logout" class="nav-link" onclick="Auth.cerrarSesion()">
+                    <span class="material-icons-round">logout</span>
+                    <span class="nav-text" data-i18n="logout">Cerrar Sesión</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="stats-mini">
+                    <div class="stat-mini-item">
+                        <span class="material-icons-round">recycling</span>
+                        <span id="footer-waste">0 kg</span>
+                    </div>
+                    <div class="stat-mini-item">
+                        <span class="material-icons-round">stars</span>
+                        <span id="footer-points">0</span>
+                    </div>
+                </div>
+                <button id="btn-lang" class="btn-outline" onclick="I18n.cambiarIdioma()">
+                    <span class="material-icons-round">translate</span>
+                    <span id="txt-lang-btn" data-i18n="lang_spanish">Español</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome-section">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <span class="material-icons-round">menu</span>
+                    </button>
+                    <div>
+                        <h1 id="txt-title" data-i18n="dashboard_title">Ecosistema Sustentable</h1>
+                        <p id="txt-subtitle" class="subtitle" data-i18n="location">Puerto Peñasco, Sonora 🌊</p>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="profile-stats">
+                        <div class="stat-chip">
+                            <span class="material-icons-round">eco</span>
+                            <span id="header-points">0</span>
+                        </div>
+                    </div>
+                    <div class="profile-avatar" onclick="UI.mostrarPerfil()">
+                        <span id="headerAvatar">S</span>
+                        <div class="avatar-status online"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Contenedor de vistas -->
+            <div id="viewContainer"></div>
+
+        </main>
+    </div>
+
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/recycling.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
